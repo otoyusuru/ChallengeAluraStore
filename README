@@ -1,1 +1,144 @@
 
+Proyecto Alura Store
+### Importación de datos
+
+
+
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science-latam/refs/heads/main/base-de-datos-challenge1-latam/tienda_1%20.csv"
+url2 = "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science-latam/refs/heads/main/base-de-datos-challenge1-latam/tienda_2.csv"
+url3 = "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science-latam/refs/heads/main/base-de-datos-challenge1-latam/tienda_3.csv"
+url4 = "https://raw.githubusercontent.com/alura-es-cursos/challenge1-data-science-latam/refs/heads/main/base-de-datos-challenge1-latam/tienda_4.csv"
+
+tienda = pd.read_csv(url)
+tienda2 = pd.read_csv(url2)
+tienda3 = pd.read_csv(url3)
+tienda4 = pd.read_csv(url4)
+
+
+
+#1. Análisis de facturación
+
+
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+tienda['No. tienda']='Tienda 1'
+tienda2['No. tienda']='Tienda 2'
+tienda3['No. tienda']='Tienda 3'
+tienda4['No. tienda']='Tienda 4'
+
+
+Tiendas=[]
+Tiendas.append(tienda)
+Tiendas.append(tienda2)
+Tiendas.append(tienda3)
+Tiendas.append(tienda4)
+
+Tiendas=pd.concat(Tiendas)  
+facturación=Tiendas.groupby(['No. tienda'])['Precio'].sum().reset_index()
+facturación.columns.values[1]='Facturación'
+facturación=pd.DataFrame(facturación)
+print("La venta total por tienda fue de ")
+print(facturación)
+
+import numpy as np
+
+for i in range(0,len(ventas['No. tienda'].unique())):
+  print (ventas[ventas['No. tienda']==ventas['No. tienda'].unique()[i]])
+
+plt.bar(facturación['No. tienda'],facturación['Facturación'] )
+plt.title('Facturación por tienda')
+plt.xlabel('Tiendas')
+plt.show()
+
+# 3. Calificación promedio de la tienda
+
+
+promedio=Tiendas.groupby(['No. tienda'])['Calificación'].mean().reset_index()
+promedio=pd.DataFrame(promedio)
+print(promedio)
+
+plt.bar(promedio['No. tienda'],promedio['Calificación'] )
+plt.title('Calificación promedio por tienda')
+plt.xlabel('Tiendas')
+plt.show()
+
+# 4. Productos más y menos vendidos
+
+productos=Tiendas.groupby(['No. tienda','Producto'])['Precio'].sum().reset_index()
+productos=pd.DataFrame(productos)
+
+print('Top productos más vendidos')
+for i in range(0,len(productos['No. tienda'].unique())):
+  print (productos[productos['No. tienda']==productos['No. tienda'].unique()[i]].sort_values(by='Precio',ascending=False).head())
+
+print('\nTop productos menos vendidos\n')
+
+for i in range(0,len(productos['No. tienda'].unique())):
+  print (productos[productos['No. tienda']==productos['No. tienda'].unique()[i]].sort_values(by='Precio',ascending=True).head())
+
+fig,ax=plt.subplots(2,2)
+fig.set_size_inches(15,10)
+ax[0,0].bar(productos[productos['No. tienda']==productos['No. tienda'].unique()[0]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[0]]['Precio'] )
+ax[0,0].set_title('Top productos más vendidos Tienda 1')
+ax[0,0].set_xlabel('Productos')
+ax[0,1].bar(productos[productos['No. tienda']==productos['No. tienda'].unique()[1]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[1]]['Precio'] )
+ax[0,1].set_title('Top productos más vendidos Tienda 2')
+ax[0,1].set_xlabel('Productos')
+ax[1,0].bar(productos[productos['No. tienda']==productos['No. tienda'].unique()[2]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[2]]['Precio'] )
+ax[1,0].set_title('Top productos más vendidos Tienda 2')
+ax[1,0].set_xlabel('Productos')
+ax[1,1].bar(productos[productos['No. tienda']==productos['No. tienda'].unique()[3]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[3]]['Precio'] )
+ax[1,1].set_title('Top productos más vendidos Tienda 2')
+ax[1,1].set_xlabel('Productos')
+
+# 5. Envío promedio por tienda
+
+promedioenvio=Tiendas.groupby(['No. tienda'])['Costo de envío'].mean().reset_index()
+promedioenvio=pd.DataFrame(promedioenvio)
+print(promedioenvio)
+
+plt.pie(facturación['Facturación'],labels=facturación['No. tienda'] )
+plt.title('Facturación por tienda')
+plt.xlabel('Tiendas')
+plt.show()
+
+plt.bar(promedio['No. tienda'],promedio['Calificación'] )
+plt.title('Calificación promedio por tienda')
+plt.xlabel('Tiendas')
+plt.show()
+
+plt.bar(promedioenvio['No. tienda'],promedioenvio['Costo de envío'] )
+plt.title('Envío promedio')
+plt.xlabel('Tiendas')
+plt.show()
+
+fig,ax=plt.subplots(2,2)
+fig.set_size_inches(15,10)
+ax[0,0].plot(productos[productos['No. tienda']==productos['No. tienda'].unique()[0]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[0]]['Precio'] )
+ax[0,0].set_title('Top productos más vendidos Tienda 1')
+ax[0,0].set_xlabel('Productos')
+ax[0,1].plot(productos[productos['No. tienda']==productos['No. tienda'].unique()[1]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[1]]['Precio'] )
+ax[0,1].set_title('Top productos más vendidos Tienda 2')
+ax[0,1].set_xlabel('Productos')
+ax[1,0].plot(productos[productos['No. tienda']==productos['No. tienda'].unique()[2]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[2]]['Precio'] )
+ax[1,0].set_title('Top productos más vendidos Tienda 3')
+ax[1,0].set_xlabel('Productos')
+ax[1,1].plot(productos[productos['No. tienda']==productos['No. tienda'].unique()[3]]['Producto'],productos[productos['No. tienda']==productos['No. tienda'].unique()[3]]['Precio'] )
+ax[1,1].set_title('Top productos más vendidos Tienda 4')
+ax[1,1].set_xlabel('Productos')
+
+#Análisis final
+De acuerdo al analisis realizado, donde 
+
+
+*   La tienda 1 es la que mejores ventas tuvo, mientras que la tienda 4 fue la que menores ventas tuvo.
+*   Dentro del top de artículos se observan casos como el de la TV LED UHD 4k, donde nuevamente la tienda 4 tiene las ventas más bajas.
+* En el top de envíos, todas las sucursales tienen calificaciones similares.
+* Finalmente para el top de categorías, se nota que aunque en algunas categorías la tienda 4 tiene mejores números, en su mayoría son más bajas.
+
+Se concluye entonces que la tienda que debería cerrar es la tienda 4.
